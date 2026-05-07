@@ -17,10 +17,16 @@ func _ready():
 
 
 func _physics_process(delta: float) -> void:
+
+    # 移动
     get_move_dir()
     set_move_velocity()
 
+    # 获取输入
     get_input_dir()
+
+    # 重力
+    apply_gravity(delta)
 
     move_and_slide()
 
@@ -29,7 +35,7 @@ func _physics_process(delta: float) -> void:
 
 ## 玩家移动
 func set_move_velocity():
-    velocity = move_dir * speed
+    velocity.x = move_dir.x * speed
 
     pass
 
@@ -45,7 +51,7 @@ func get_move_dir():
 func get_input_dir():
     input_dir.x = Input.get_axis("move_left", "move_right")
     input_dir.y = Input.get_axis("move_up", "move_down")
-    print(input_dir)
+    #print(input_dir)
     pass
 
 
