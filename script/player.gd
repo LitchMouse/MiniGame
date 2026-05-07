@@ -52,4 +52,9 @@ func get_input_dir():
 ## 应用重力
 func apply_gravity(delta: float):
     velocity.y += delta * 9800
+    velocity.y = clamp(
+        velocity.y,
+        -1000,
+        1000
+    )
     pass
